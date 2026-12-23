@@ -557,3 +557,7 @@ h1, h2 { text-wrap: balance; }
   .nav__links a { padding: .5em .4em; font-size: .88rem; }
   .nav__cta .btn { padding: .8em 1.15em; font-size: .94rem; }
 }
+
+/* Featured (pinned) project */
+.job--pinned .job-title { border-bottom-color: var(--oak); }
+.job-flag { font-family: var(--ff-body); font-style: normal; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #fff; background: var(--oak-dark); padding: .3em .85em; border-radius: 999px; }

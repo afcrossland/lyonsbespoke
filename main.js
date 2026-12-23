@@ -84,16 +84,18 @@
     document.querySelectorAll("[data-gallery]").forEach(function (mount) {
       var sec = (data.sections || {})[mount.getAttribute("data-gallery")];
       if (!sec) return;
-      var html = "";
-      if (sec.featured && sec.featured.length) {
-        html += '<div class="masonry reveal">' + sec.featured.map(function (p) { return tileHtml(p); }).join("") + "</div>";
+      var html = "", jobs = (sec.jobs || []).filter(function (j) { return j.photos && j.photos.length; });
+      function jobHtml(job) {
+        return '<div class="job' + (job.pinned ? " job--pinned" : "") + ' reveal"><h3 class="job-title">' + esc(job.title) +
+          (job.sub ? "<span>" + esc(job.sub) + "</span>" : "") + (job.pinned ? '<em class="job-flag">Featured project</em>' : "") +
+          '</h3><div class="masonry">' + job.photos.map(function (p) { return tileHtml(p); }).join("") + "</div></div>";
       }
-      (sec.jobs || []).forEach(function (job) {
-        if (!job.photos || !job.photos.length) return;
-        html += '<div class="job reveal"><h3 class="job-title">' + esc(job.title) +
-          (job.sub ? "<span>" + esc(job.sub) + "</span>" : "") + '</h3><div class="masonry">' +
-          job.photos.map(function (p) { return tileHtml(p); }).join("") + "</div></div>";
-      });
+      // pinned (featured) projects first, then the general photos, then the remaining projects
+      jobs.filter(function (j) { return j.pinned; }).forEach(function (j) { html += jobHtml(j); });
+      if (sec.featured && sec.featured.length) {
+        html += '<div class="masonry reveal"' + (jobs.some(function (j) { return j.pinned; }) ? ' style="margin-top:clamp(28px,4vw,40px)"' : "") + '>' + sec.featured.map(function (p) { return tileHtml(p); }).join("") + "</div>";
+      }
+      jobs.filter(function (j) { return !j.pinned; }).forEach(function (j) { html += jobHtml(j); });
       mount.innerHTML = html;
     });
   }
@@ -107,10 +109,11 @@
     var html = "";
     WORK_CATS.forEach(function (cat) {
       var sec = (data.sections || {})[cat]; if (!sec) return;
-      var first = [], rest = [];
+      var pinned = [], first = [], rest = [];
+      (sec.jobs || []).forEach(function (j) { if (j.pinned) (j.photos || []).forEach(function (p) { pinned.push(p); }); });
       (sec.featured || []).forEach(function (p) { first.push(p); });
-      (sec.jobs || []).forEach(function (j) { (j.photos || []).forEach(function (p, i) { (i === 0 ? first : rest).push(p); }); });
-      first.concat(rest).slice(0, 8).forEach(function (p, i) {
+      (sec.jobs || []).forEach(function (j) { if (!j.pinned) (j.photos || []).forEach(function (p, i) { (i === 0 ? first : rest).push(p); }); });
+      pinned.concat(first, rest).slice(0, 8).forEach(function (p, i) {
         html += tileHtml(p, ' data-cat="' + cat + '" data-i="' + i + '"');
       });
     });

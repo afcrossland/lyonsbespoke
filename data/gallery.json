@@ -155,7 +155,8 @@
        "cap": "Grey shaker kitchen",
        "alt": "Grey shaker kitchen with tiled floor"
       }
-     ]
+     ],
+     "pinned": true
     },
     {
      "id": "white-kitchen-utility",
@@ -263,12 +264,7 @@
      "sub": "Marble-effect shower, oak vanity",
      "photos": [
       {
-       "src": "assets/img/jobs/bathroom-herringbone-1.jpg",
-       "cap": "Herringbone bathroom & shower",
-       "alt": "Bathroom with herringbone floor and marble-effect shower"
-      },
-      {
-       "src": "assets/img/jobs/bathroom-herringbone-2.jpg",
+       "src": "assets/img/jobs/bathroom-herringbone-5.jpg",
        "cap": "Herringbone bathroom & shower",
        "alt": "Bathroom with herringbone floor and marble-effect shower"
       },
@@ -283,11 +279,17 @@
        "alt": "Bathroom with herringbone floor and marble-effect shower"
       },
       {
-       "src": "assets/img/jobs/bathroom-herringbone-5.jpg",
+       "src": "assets/img/jobs/bathroom-herringbone-1.jpg",
+       "cap": "Herringbone bathroom & shower",
+       "alt": "Bathroom with herringbone floor and marble-effect shower"
+      },
+      {
+       "src": "assets/img/jobs/bathroom-herringbone-2.jpg",
        "cap": "Herringbone bathroom & shower",
        "alt": "Bathroom with herringbone floor and marble-effect shower"
       }
-     ]
+     ],
+     "pinned": true
     }
    ]
   },
