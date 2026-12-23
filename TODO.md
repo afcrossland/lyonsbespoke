@@ -30,3 +30,10 @@ Fallback: add specific post URLs (`https://www.instagram.com/p/XXXX/`) to `insta
 - [ ] Confirm the navy kitchen wording ("handleless", "quartz worktops") is right
 - [ ] Optional: remove the Facebook icon in the footer and `sameAs` link, if dropping Facebook fully
 - [ ] Get a larger copy of the logo (current one is only 564px wide)
+
+## 5. SEO / content follow-ups
+- [ ] Add 3 real Google reviews (copy exactly) to `data/reviews.json` via Pages CMS → "Customer reviews". They appear near the top of the home page
+- [ ] Claim/complete the Google Business Profile (hours, service areas, photos, link to https://www.lyonsbespoke.com/) — the biggest local-search win
+- [ ] Add opening hours to the site and JSON-LD once confirmed
+- [ ] Review the wording on the new service pages and /privacy.html
+- [ ] Optional later: pages per town (e.g. Worksop, Doncaster, Lincoln) only if real, with unique content

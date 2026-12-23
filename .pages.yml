@@ -17,3 +17,21 @@ content:
           multiple: true
           extensions: [jpg, jpeg, png, webp]
           rename: safe
+
+  - name: reviews
+    label: Customer reviews (shown near the top of the home page)
+    type: file
+    path: data/reviews.json
+    format: json
+    fields:
+      - name: reviews
+        label: Reviews
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Customer first name
+            type: string
+          - name: text
+            label: Review text (copy it exactly from Google)
+            type: text

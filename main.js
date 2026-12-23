@@ -75,9 +75,9 @@
 
   /* ---- Galleries: built from data/gallery.json (edited by the /admin uploader) ---- */
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function tileHtml(p) {
-    return '<button class="tile" data-lightbox data-full="' + esc(p.src) + '" data-cap="' + esc(p.cap || "") + '">' +
-      '<img src="' + esc(p.src) + '" alt="' + esc(p.alt || p.cap || "") + '" loading="lazy">' +
+  function tileHtml(p, extra) {
+    return '<button class="tile" type="button" data-lightbox data-full="' + esc(p.src) + '" data-cap="' + esc(p.cap || "") + '"' + (extra || "") + '>' +
+      '<img src="' + esc(p.src) + '" alt="' + esc(p.alt || p.cap || "Project by Lyons Bespoke") + '" loading="lazy" decoding="async">' +
       (p.cap ? '<span class="tile__cap">' + esc(p.cap) + '</span>' : "") + '</button>';
   }
   function renderGalleries(data) {
@@ -86,20 +86,69 @@
       if (!sec) return;
       var html = "";
       if (sec.featured && sec.featured.length) {
-        html += '<div class="masonry reveal">' + sec.featured.map(tileHtml).join("") + "</div>";
+        html += '<div class="masonry reveal">' + sec.featured.map(function (p) { return tileHtml(p); }).join("") + "</div>";
       }
       (sec.jobs || []).forEach(function (job) {
         if (!job.photos || !job.photos.length) return;
         html += '<div class="job reveal"><h3 class="job-title">' + esc(job.title) +
           (job.sub ? "<span>" + esc(job.sub) + "</span>" : "") + '</h3><div class="masonry">' +
-          job.photos.map(tileHtml).join("") + "</div></div>";
+          job.photos.map(function (p) { return tileHtml(p); }).join("") + "</div></div>";
       });
       mount.innerHTML = html;
     });
   }
 
+  /* ---- Home page "Our work": a filterable preview (full galleries are on the service pages) ---- */
+  var WORK_CATS = ["kitchens", "bathrooms", "joinery", "roofing"];
+  var WORK_NAMES = { kitchens: "kitchens", bathrooms: "bathrooms", joinery: "joinery", roofing: "specialist work" };
+  function renderWork(data) {
+    var mount = document.querySelector("[data-work]");
+    if (!mount || !data) return;
+    var html = "";
+    WORK_CATS.forEach(function (cat) {
+      var sec = (data.sections || {})[cat]; if (!sec) return;
+      var first = [], rest = [];
+      (sec.featured || []).forEach(function (p) { first.push(p); });
+      (sec.jobs || []).forEach(function (j) { (j.photos || []).forEach(function (p, i) { (i === 0 ? first : rest).push(p); }); });
+      first.concat(rest).slice(0, 8).forEach(function (p, i) {
+        html += tileHtml(p, ' data-cat="' + cat + '" data-i="' + i + '"');
+      });
+    });
+    mount.innerHTML = html;
+    var filters = document.querySelector("[data-work-filters]");
+    var more = document.querySelector("[data-work-more]");
+    function apply(f) {
+      mount.querySelectorAll(".tile").forEach(function (t) {
+        var show = f === "all" ? Number(t.getAttribute("data-i")) < 2 : t.getAttribute("data-cat") === f;
+        t.hidden = !show;
+      });
+      filters.querySelectorAll(".filter").forEach(function (b) {
+        var on = b.getAttribute("data-filter") === f;
+        b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (f === "all") { more.hidden = true; }
+      else { more.hidden = false; more.href = f + ".html"; more.innerHTML = "See all " + WORK_NAMES[f] + " &rarr;"; }
+    }
+    filters.hidden = false;
+    filters.addEventListener("click", function (e) {
+      var b = e.target.closest(".filter"); if (b) apply(b.getAttribute("data-filter"));
+    });
+    apply("all");
+  }
+
+  /* ---- Reviews: cards from data/reviews.json, or the Featurable widget if configured ---- */
+  function renderReviews(data) {
+    var list = ((data && data.reviews) || []).filter(function (r) { return r && r.text; });
+    if (!reviews || !list.length || CONFIG.featurableId) return;
+    reviews.innerHTML = '<div class="review-cards">' + list.map(function (r) {
+      return '<figure class="review-card reveal"><div class="review-card__stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>' +
+        '<blockquote>' + esc(r.text) + '</blockquote>' +
+        '<figcaption>' + esc(r.name || "Google reviewer") + ' <span>· via Google</span></figcaption></figure>';
+    }).join("") + "</div>";
+  }
+
   function initReveal() {
-    var reveals = document.querySelectorAll(".reveal");
+    var reveals = document.querySelectorAll(".reveal:not(.is-visible)");
     if ("IntersectionObserver" in window && reveals.length) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
@@ -109,63 +158,66 @@
       reveals.forEach(function (el) { io.observe(el); });
     } else {
       reveals.forEach(function (el) { el.classList.add("is-visible"); });
+    }
   }
 
-  }
-
+  /* ---- Lightbox: delegated, so it works for tiles added later and respects the active filter ---- */
   function initLightbox() {
-      /* ---- Gallery lightbox ---- */
-    var tiles = Array.prototype.slice.call(document.querySelectorAll("[data-lightbox]"));
-    if (tiles.length) {
-      var items = tiles.map(function (t) {
-        return { src: t.getAttribute("data-full") || t.querySelector("img").src,
-                 cap: t.getAttribute("data-cap") || "" };
-      });
-      var current = 0;
+    if (!document.querySelector("[data-lightbox]")) return;
+    var items = [], current = 0, opener = null;
+    var box = document.createElement("div");
+    box.className = "lightbox";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "Image viewer");
+    box.innerHTML =
+      '<button class="lightbox__btn lightbox__close" aria-label="Close">&times;</button>' +
+      '<button class="lightbox__btn lightbox__prev" aria-label="Previous photo">&#8249;</button>' +
+      '<img alt="">' +
+      '<button class="lightbox__btn lightbox__next" aria-label="Next photo">&#8250;</button>' +
+      '<div class="lightbox__cap" aria-live="polite"></div>';
+    document.body.appendChild(box);
+    var imgEl = box.querySelector("img"), capEl = box.querySelector(".lightbox__cap"), closeBtn = box.querySelector(".lightbox__close");
 
-      var box = document.createElement("div");
-      box.className = "lightbox";
-      box.setAttribute("role", "dialog");
-      box.setAttribute("aria-modal", "true");
-      box.setAttribute("aria-label", "Image viewer");
-      box.innerHTML =
-        '<button class="lightbox__btn lightbox__close" aria-label="Close">&times;</button>' +
-        '<button class="lightbox__btn lightbox__prev" aria-label="Previous">&#8249;</button>' +
-        '<img alt="">' +
-        '<button class="lightbox__btn lightbox__next" aria-label="Next">&#8250;</button>' +
-        '<div class="lightbox__cap"></div>';
-      document.body.appendChild(box);
+    function show(i) {
+      current = (i + items.length) % items.length;
+      imgEl.src = items[current].src; imgEl.alt = items[current].cap; capEl.textContent = items[current].cap;
+    }
+    function open(tile) {
+      var tiles = Array.prototype.slice.call(document.querySelectorAll("[data-lightbox]")).filter(function (t) { return !t.hidden && t.offsetParent !== null; });
+      items = tiles.map(function (t) { return { src: t.getAttribute("data-full") || t.querySelector("img").src, cap: t.getAttribute("data-cap") || "" }; });
+      opener = tile; show(Math.max(0, tiles.indexOf(tile)));
+      box.classList.add("is-open"); document.body.style.overflow = "hidden"; closeBtn.focus();
+    }
+    function close() { box.classList.remove("is-open"); document.body.style.overflow = ""; if (opener) opener.focus(); }
 
-      var imgEl = box.querySelector("img");
-      var capEl = box.querySelector(".lightbox__cap");
-
-      function show(i) {
-        current = (i + items.length) % items.length;
-        imgEl.src = items[current].src;
-        imgEl.alt = items[current].cap;
-        capEl.textContent = items[current].cap;
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest && e.target.closest("[data-lightbox]"); if (t) open(t);
+    });
+    closeBtn.addEventListener("click", close);
+    box.querySelector(".lightbox__prev").addEventListener("click", function () { show(current - 1); });
+    box.querySelector(".lightbox__next").addEventListener("click", function () { show(current + 1); });
+    box.addEventListener("click", function (e) { if (e.target === box) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (!box.classList.contains("is-open")) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft") show(current - 1);
+      else if (e.key === "ArrowRight") show(current + 1);
+      else if (e.key === "Tab") {
+        var f = box.querySelectorAll("button"), first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
-      function open(i) { show(i); box.classList.add("is-open"); document.body.style.overflow = "hidden"; }
-      function close() { box.classList.remove("is-open"); document.body.style.overflow = ""; }
-
-      tiles.forEach(function (t, i) {
-        t.addEventListener("click", function () { open(i); });
-      });
-      box.querySelector(".lightbox__close").addEventListener("click", close);
-      box.querySelector(".lightbox__prev").addEventListener("click", function () { show(current - 1); });
-      box.querySelector(".lightbox__next").addEventListener("click", function () { show(current + 1); });
-      box.addEventListener("click", function (e) { if (e.target === box) close(); });
-      document.addEventListener("keydown", function (e) {
-        if (!box.classList.contains("is-open")) return;
-        if (e.key === "Escape") close();
-        else if (e.key === "ArrowLeft") show(current - 1);
-        else if (e.key === "ArrowRight") show(current + 1);
-      });
+    });
+    var x0 = null;
+    box.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", function (e) {
+      if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
   }
 
-  }
-
-  /* "Latest work": photos Darren adds through Pages CMS (data/recent.json).
+  /* "Latest work": photos added through Pages CMS (data/recent.json).
      Phone photos are big, so they're shrunk on the fly by the free wsrv.nl image proxy. */
   function resized(src, w) {
     var abs = new URL(src.replace(/^\//, ""), location.href).href;
@@ -176,7 +228,7 @@
     var mount = document.querySelector("[data-recent]");
     if (!mount || !photos.length) return;
     mount.innerHTML = photos.slice().reverse().map(function (src) {
-      return '<button class="tile" data-lightbox data-full="' + esc(resized(src, 1600)) + '" data-cap="">' +
+      return '<button class="tile" type="button" data-lightbox data-full="' + esc(resized(src, 1600)) + '" data-cap="">' +
         '<img src="' + esc(resized(src, 800)) + '" alt="Recent work by Lyons Bespoke" loading="lazy" onerror="this.onerror=null;this.src=\'' + esc(src) + '\'">' +
         '</button>';
     }).join("");
@@ -185,15 +237,16 @@
   }
   function getJson(url) { return fetch(url, { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return null; }); }
 
-  Promise.all([getJson("data/gallery.json"), getJson("data/recent.json")]).then(function (res) {
-    if (res[0]) renderGalleries(res[0]);
+  Promise.all([getJson("data/gallery.json"), getJson("data/recent.json"), getJson("data/reviews.json")]).then(function (res) {
+    if (res[0]) { renderGalleries(res[0]); renderWork(res[0]); }
     renderRecent(res[1]);
+    renderReviews(res[2]);
     initReveal(); initLightbox();
   });
 
   /* ---- Evolving header: condense on scroll, highlight current section, progress bar ---- */
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav__links a[href^="#"]:not(.btn)'));
-  var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  var spy = Array.prototype.slice.call(document.querySelectorAll("[data-spy][id]"));
   var bar = document.querySelector(".scroll-progress span");
   var ticking = false;
   function onScroll() {
@@ -202,11 +255,12 @@
     if (header) header.classList.toggle("is-scrolled", y > 40);
     var max = document.documentElement.scrollHeight - window.innerHeight;
     if (bar && max > 0) bar.style.transform = "scaleX(" + Math.min(1, y / max) + ")";
-    var probe = y + window.innerHeight * 0.35, active = -1;
-    sections.forEach(function (s, i) { if (s && s.offsetTop <= probe) active = i; });
-    // "About"/band sit between Services and Kitchens; the last link wins at page bottom
-    if (window.innerHeight + y >= document.documentElement.scrollHeight - 4) active = links.length - 1;
-    links.forEach(function (a, i) { a.classList.toggle("is-active", i === active); });
+    if (!links.length) return;
+    // current section = the visible one whose top is furthest down but still above the probe line
+    var probe = y + window.innerHeight * 0.35, cur = null, best = -1;
+    spy.forEach(function (s) { if (!s.hidden && s.offsetTop <= probe && s.offsetTop > best) { best = s.offsetTop; cur = s.id; } });
+    if (window.innerHeight + y >= document.documentElement.scrollHeight - 4) cur = "contact";
+    links.forEach(function (a) { a.classList.toggle("is-active", cur !== null && a.getAttribute("href") === "#" + cur); });
   }
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   window.addEventListener("resize", onScroll);
