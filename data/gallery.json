@@ -132,8 +132,24 @@
        "src": "assets/img/jobs/cream-kitchen-6.jpg",
        "cap": "Cream kitchen",
        "alt": "Cream kitchen with marble-effect worktop"
+      },
+      {
+       "src": "assets/img/jobs/cream-kitchen-7.jpg",
+       "cap": "Cream kitchen",
+       "alt": "Cream kitchen with tall larder units and marble-effect worktop"
+      },
+      {
+       "src": "assets/img/jobs/cream-kitchen-8.jpg",
+       "cap": "Cream kitchen",
+       "alt": "Cream kitchen with tall larder units and marble-effect worktop"
+      },
+      {
+       "src": "assets/img/jobs/cream-kitchen-9.jpg",
+       "cap": "Cream kitchen",
+       "alt": "Cream kitchen with tall larder units and marble-effect worktop"
       }
-     ]
+     ],
+     "pinned": true
     },
     {
      "id": "grey-shaker-kitchen",
@@ -290,6 +306,29 @@
       }
      ],
      "pinned": true
+    },
+    {
+     "id": "grey-shower-room-oak-vanity",
+     "title": "Grey shower room & oak vanity",
+     "sub": "Slate-effect shower, towel rail & oak shelves",
+     "pinned": true,
+     "photos": [
+      {
+       "src": "assets/img/jobs/grey-bathroom-1.jpg",
+       "cap": "Grey shower room & oak vanity",
+       "alt": "Bathroom with slate-effect shower, oak-effect vanity and chrome towel rail"
+      },
+      {
+       "src": "assets/img/jobs/grey-bathroom-2.jpg",
+       "cap": "Grey shower room & oak vanity",
+       "alt": "Bathroom with slate-effect shower, oak-effect vanity and chrome towel rail"
+      },
+      {
+       "src": "assets/img/jobs/grey-bathroom-3.jpg",
+       "cap": "Grey shower room & oak vanity",
+       "alt": "Bathroom with slate-effect shower, oak-effect vanity and chrome towel rail"
+      }
+     ]
     }
    ]
   },
@@ -331,8 +370,33 @@
     {
      "id": "doors",
      "title": "Doors",
-     "sub": "Front door & painted internal door",
+     "sub": "Black panelled internal doors with brass handles",
      "photos": [
+      {
+       "src": "assets/img/jobs/black-doors-1.jpg",
+       "cap": "Black panelled doors",
+       "alt": "Black panelled internal door with brass handle"
+      },
+      {
+       "src": "assets/img/jobs/black-doors-2.jpg",
+       "cap": "Black panelled doors",
+       "alt": "Black panelled internal door with brass handle"
+      },
+      {
+       "src": "assets/img/jobs/black-doors-3.jpg",
+       "cap": "Black panelled doors",
+       "alt": "Black panelled internal door with brass handle"
+      },
+      {
+       "src": "assets/img/jobs/black-doors-4.jpg",
+       "cap": "Black panelled doors",
+       "alt": "Black panelled internal door with brass handle"
+      },
+      {
+       "src": "assets/img/jobs/black-doors-5.jpg",
+       "cap": "Black panelled doors",
+       "alt": "Black panelled internal door with brass handle"
+      },
       {
        "src": "assets/img/jobs/doors-1.jpg",
        "cap": "Doors",
@@ -343,7 +407,8 @@
        "cap": "Doors",
        "alt": "Fitted door"
       }
-     ]
+     ],
+     "pinned": true
     },
     {
      "id": "new-flooring-hidden-storage",
