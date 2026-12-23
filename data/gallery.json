@@ -378,11 +378,6 @@
        "alt": "Black panelled internal door with brass handle"
       },
       {
-       "src": "assets/img/jobs/black-doors-2.jpg",
-       "cap": "Black panelled doors",
-       "alt": "Black panelled internal door with brass handle"
-      },
-      {
        "src": "assets/img/jobs/black-doors-3.jpg",
        "cap": "Black panelled doors",
        "alt": "Black panelled internal door with brass handle"
@@ -519,6 +514,18 @@
        "src": "assets/img/jobs/bay-roof-2.jpg",
        "cap": "Bay window roof",
        "alt": "New tiled bay window roof"
+      }
+     ]
+    },
+    {
+     "id": "front-door",
+     "title": "Front door",
+     "sub": "Fitted front door",
+     "photos": [
+      {
+       "src": "assets/img/jobs/black-doors-2.jpg",
+       "cap": "Front door",
+       "alt": "Grey front door with glazed side panel and porch, fitted by Lyons Bespoke"
       }
      ]
     }
