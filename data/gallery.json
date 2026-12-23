@@ -237,6 +237,71 @@
        "alt": "Stone shaker kitchen with oak worktop"
       }
      ]
+    },
+    {
+     "id": "sage-green-shaker-kitchen",
+     "title": "Sage green shaker kitchen",
+     "sub": "Oak worktops, white sink & breakfast bar",
+     "pinned": true,
+     "photos": [
+      {
+       "src": "assets/img/jobs/sage-kitchen-1.jpg",
+       "cap": "Sage green shaker kitchen",
+       "alt": "Sage green shaker kitchen with oak worktops and white sink"
+      },
+      {
+       "src": "assets/img/jobs/sage-kitchen-2.jpg",
+       "cap": "Sage green shaker kitchen",
+       "alt": "Sage green shaker kitchen with oak worktops and white sink"
+      },
+      {
+       "src": "assets/img/jobs/sage-kitchen-3.jpg",
+       "cap": "Sage green shaker kitchen",
+       "alt": "Sage green shaker kitchen with oak worktops and white sink"
+      },
+      {
+       "src": "assets/img/jobs/sage-kitchen-4.jpg",
+       "cap": "Sage green shaker kitchen",
+       "alt": "Sage green shaker kitchen with oak worktops and white sink"
+      },
+      {
+       "src": "assets/img/jobs/sage-kitchen-5.jpg",
+       "cap": "Sage green shaker kitchen",
+       "alt": "Sage green shaker kitchen with oak worktops and white sink"
+      },
+      {
+       "src": "assets/img/jobs/sage-kitchen-6.jpg",
+       "cap": "Sage green shaker kitchen",
+       "alt": "Sage green shaker kitchen with oak worktops and white sink"
+      },
+      {
+       "src": "assets/img/jobs/sage-kitchen-7.jpg",
+       "cap": "Sage green shaker kitchen",
+       "alt": "Sage green shaker kitchen with oak worktops and white sink"
+      },
+      {
+       "src": "assets/img/jobs/sage-kitchen-8.jpg",
+       "cap": "Sage green shaker kitchen",
+       "alt": "Sage green shaker kitchen with oak worktops and white sink"
+      },
+      {
+       "src": "assets/img/jobs/sage-kitchen-9.jpg",
+       "cap": "Sage green shaker kitchen",
+       "alt": "Sage green shaker kitchen with oak worktops and white sink"
+      }
+     ]
+    },
+    {
+     "id": "white-kitchen-black-sink",
+     "title": "White kitchen",
+     "sub": "Marble-effect worktop & black sink",
+     "photos": [
+      {
+       "src": "assets/img/jobs/white-kitchen-7.jpg",
+       "cap": "White kitchen",
+       "alt": "White kitchen with marble-effect worktop, black sink and integrated oven"
+      }
+     ]
     }
    ]
   },
@@ -378,6 +443,11 @@
        "alt": "Black panelled internal door with brass handle"
       },
       {
+       "src": "assets/img/jobs/black-doors-2.jpg",
+       "cap": "Black panelled doors",
+       "alt": "Black panelled internal door with brass handle"
+      },
+      {
        "src": "assets/img/jobs/black-doors-3.jpg",
        "cap": "Black panelled doors",
        "alt": "Black panelled internal door with brass handle"
@@ -394,11 +464,6 @@
       },
       {
        "src": "assets/img/jobs/doors-1.jpg",
-       "cap": "Doors",
-       "alt": "Fitted door"
-      },
-      {
-       "src": "assets/img/jobs/doors-2.jpg",
        "cap": "Doors",
        "alt": "Fitted door"
       }
@@ -523,7 +588,7 @@
      "sub": "Fitted front door",
      "photos": [
       {
-       "src": "assets/img/jobs/black-doors-2.jpg",
+       "src": "assets/img/jobs/doors-2.jpg",
        "cap": "Front door",
        "alt": "Grey front door with glazed side panel and porch, fitted by Lyons Bespoke"
       }
