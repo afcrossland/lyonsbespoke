@@ -340,6 +340,69 @@
    ],
    "jobs": [
     {
+     "id": "freestanding-bath-bathroom",
+     "title": "Bathroom with freestanding bath",
+     "sub": "Large-format tiles, brushed brass fittings & floral feature wall",
+     "pinned": true,
+     "photos": [
+      {
+       "src": "assets/img/jobs/freestanding-bath-1.jpg",
+       "cap": "Bathroom with freestanding bath",
+       "alt": "Bathroom with freestanding bath, brushed brass fittings, large-format tiles and floral feature wall"
+      },
+      {
+       "src": "assets/img/jobs/freestanding-bath-2.jpg",
+       "cap": "Bathroom with freestanding bath",
+       "alt": "Bathroom with freestanding bath, brushed brass fittings, large-format tiles and floral feature wall"
+      },
+      {
+       "src": "assets/img/jobs/freestanding-bath-3.jpg",
+       "cap": "Bathroom with freestanding bath",
+       "alt": "Bathroom with freestanding bath, brushed brass fittings, large-format tiles and floral feature wall"
+      },
+      {
+       "src": "assets/img/jobs/freestanding-bath-4.jpg",
+       "cap": "Bathroom with freestanding bath",
+       "alt": "Bathroom with freestanding bath, brushed brass fittings, large-format tiles and floral feature wall"
+      },
+      {
+       "src": "assets/img/jobs/freestanding-bath-5.jpg",
+       "cap": "Bathroom with freestanding bath",
+       "alt": "Bathroom with freestanding bath, brushed brass fittings, large-format tiles and floral feature wall"
+      },
+      {
+       "src": "assets/img/jobs/freestanding-bath-6.jpg",
+       "cap": "Bathroom with freestanding bath",
+       "alt": "Bathroom with freestanding bath, brushed brass fittings, large-format tiles and floral feature wall"
+      },
+      {
+       "src": "assets/img/jobs/freestanding-bath-7.jpg",
+       "cap": "Bathroom with freestanding bath",
+       "alt": "Bathroom with freestanding bath, brushed brass fittings, large-format tiles and floral feature wall"
+      },
+      {
+       "src": "assets/img/jobs/freestanding-bath-8.jpg",
+       "cap": "Bathroom with freestanding bath",
+       "alt": "Bathroom with freestanding bath, brushed brass fittings, large-format tiles and floral feature wall"
+      },
+      {
+       "src": "assets/img/jobs/freestanding-bath-9.jpg",
+       "cap": "Bathroom with freestanding bath",
+       "alt": "Bathroom with freestanding bath, brushed brass fittings, large-format tiles and floral feature wall"
+      },
+      {
+       "src": "assets/img/jobs/freestanding-bath-10.jpg",
+       "cap": "Bathroom with freestanding bath",
+       "alt": "Bathroom with freestanding bath, brushed brass fittings, large-format tiles and floral feature wall"
+      },
+      {
+       "src": "assets/img/jobs/freestanding-bath-11.jpg",
+       "cap": "Bathroom with freestanding bath",
+       "alt": "Bathroom with freestanding bath, brushed brass fittings, large-format tiles and floral feature wall"
+      }
+     ]
+    },
+    {
      "id": "herringbone-bathroom-shower",
      "title": "Herringbone bathroom & shower",
      "sub": "Marble-effect shower, oak vanity",
